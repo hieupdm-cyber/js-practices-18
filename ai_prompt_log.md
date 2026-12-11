@@ -62,3 +62,5 @@ const testUser7 = {
     creditScore: 600,
     hasBadDebt: false
 };
+
+# Không dùng AI ngoài tạo test cases
