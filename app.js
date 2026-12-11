@@ -3,33 +3,28 @@
  * Tình trạng: Lỗi Arrow Anti-Pattern (if-else lồng nhau quá sâu).
  */
 function verifyLoanEligibility(user) {
-    let result = "";
-
     if (user.hasBadDebt === true) {
-        result = "Từ chối: Khách hàng đang có nợ xấu";
+        return "Từ chối: Khách hàng đang có nợ xấu";
     }
 
-    else if (user.creditScore <= 600) {
-        result = "Từ chối: Điểm tín dụng quá thấp";
+    if (user.creditScore <= 600) {
+        return "Từ chối: Điểm tín dụng quá thấp";
     }
 
-    else if (user.income < 10000000) {
-        result = "Từ chối: Thu nhập không đủ điều kiện";
+    if (user.income < 10000000) {
+        return "Từ chối: Thu nhập không đủ điều kiện";
     }
 
-    else if (user.age < 18) {
-        result = "Từ chối: Khách hàng chưa đủ tuổi";
+    if (user.age < 18) {
+        return "Từ chối: Khách hàng chưa đủ tuổi";
     }
 
-    else if (user.isActive === false) {
-        result = "Từ chối: Tài khoản đang bị khóa hoặc chưa kích hoạt";
+    if (user.isActive === false) {
+        return "Từ chối: Tài khoản đang bị khóa hoặc chưa kích hoạt";
     }
 
-    else {
-        result = "Thành công: Đủ điều kiện vay vốn";
-    }
+    return "Thành công: Đủ điều kiện vay vốn";
 
-    return result
 }
 
 // --- KHU VỰC THỬ NGHIỆM CỦA HỌC VIÊN ---
