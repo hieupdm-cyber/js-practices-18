@@ -1,31 +1,34 @@
-/**
- * HỆ THỐNG THẨM ĐỊNH TÍN DỤNG - EASYLOAN (LEGACY CODE)
- * Tình trạng: Lỗi Arrow Anti-Pattern (if-else lồng nhau quá sâu).
- */
 function verifyLoanEligibility(user) {
-    if (user.hasBadDebt === true) {
-        return "Từ chối: Khách hàng đang có nợ xấu";
+
+    // Guard Clause 1: Kiểm tra trạng thái tài khoản
+    if (user.isActive === false) {
+        return "Từ chối: Tài khoản đang bị khóa";
     }
 
-    if (user.creditScore <= 600) {
-        return "Từ chối: Điểm tín dụng quá thấp";
-    }
-
-    if (user.income < 10000000) {
-        return "Từ chối: Thu nhập không đủ điều kiện";
-    }
-
+    // Guard Clause 2: Kiểm tra độ tuổi
     if (user.age < 18) {
         return "Từ chối: Khách hàng chưa đủ tuổi";
     }
 
-    if (user.isActive === false) {
-        return "Từ chối: Tài khoản đang bị khóa hoặc chưa kích hoạt";
+    // Guard Clause 3: Kiểm tra thu nhập
+    if (user.income < 10000000) {
+        return "Từ chối: Thu nhập không đủ điều kiện";
     }
 
-    return "Thành công: Đủ điều kiện vay vốn";
+    // Guard Clause 4: Kiểm tra điểm tín dụng
+    if (user.creditScore <= 600) {
+        return "Từ chối: Điểm tín dụng quá thấp";
+    }
 
+    // Guard Clause 5: Kiểm tra nợ xấu
+    if (user.hasBadDebt === true) {
+        return "Từ chối: Khách hàng đang có nợ xấu";
+    }
+
+    // Nếu vượt qua tất cả điều kiện
+    return "Thành công: Đủ điều kiện vay vốn";
 }
+
 
 // --- KHU VỰC THỬ NGHIỆM CỦA HỌC VIÊN ---
 // Case 1: Đủ điều kiện vay
