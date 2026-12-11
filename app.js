@@ -5,30 +5,31 @@
 function verifyLoanEligibility(user) {
     let result = "";
 
-    // BAD CODE: 5 tầng điều kiện lồng nhau cực kỳ khó bảo trì
-    if (user.isActive === true) {
-        if (user.age >= 18) {
-            if (user.income >= 10000000) {
-                if (user.creditScore > 600) {
-                    if (user.hasBadDebt === false) {
-                        result = "Thành công: Đủ điều kiện vay vốn";
-                    } else {
-                        result = "Từ chối: Khách hàng đang có nợ xấu";
-                    }
-                } else {
-                    result = "Từ chối: Điểm tín dụng quá thấp";
-                }
-            } else {
-                result = "Từ chối: Thu nhập không đủ điều kiện";
-            }
-        } else {
-            result = "Từ chối: Khách hàng chưa đủ tuổi";
-        }
-    } else {
-        result = "Từ chối: Tài khoản đang bị khóa";
+    if (user.hasBadDebt === true) {
+        result = "Từ chối: Khách hàng đang có nợ xấu";
     }
 
-    return result;
+    else if (user.creditScore <= 600) {
+        result = "Từ chối: Điểm tín dụng quá thấp";
+    }
+
+    else if (user.income < 10000000) {
+        result = "Từ chối: Thu nhập không đủ điều kiện";
+    }
+
+    else if (user.age < 18) {
+        result = "Từ chối: Khách hàng chưa đủ tuổi";
+    }
+
+    else if (user.isActive === false) {
+        result = "Từ chối: Tài khoản đang bị khóa hoặc chưa kích hoạt";
+    }
+
+    else {
+        result = "Thành công: Đủ điều kiện vay vốn";
+    }
+
+    return result
 }
 
 // --- KHU VỰC THỬ NGHIỆM CỦA HỌC VIÊN ---
@@ -94,3 +95,21 @@ const testUser7 = {
     creditScore: 600,
     hasBadDebt: false
 };
+
+const testCases = [
+    testUser1,
+    testUser2,
+    testUser3,
+    testUser4,
+    testUser5,
+    testUser6,
+    testUser7
+];
+
+testCases.forEach((user, index) => {
+    console.log(
+        `Test case ${index + 1}:`,
+        verifyLoanEligibility(user)
+    );
+});
+
