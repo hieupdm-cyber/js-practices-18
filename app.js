@@ -108,3 +108,12 @@ testCases.forEach((user, index) => {
     );
 });
 
+// Result
+// Test case 1: Thành công: Đủ điều kiện vay vốn
+// Test case 2: Từ chối: Tài khoản đang bị khóa hoặc chưa kích hoạt
+// Test case 3: Từ chối: Khách hàng chưa đủ tuổi
+// Test case 4: Từ chối: Thu nhập không đủ điều kiện
+// Test case 5: Từ chối: Điểm tín dụng quá thấp
+// Test case 6: Từ chối: Khách hàng đang có nợ xấu
+// Test case 7: Từ chối: Điểm tín dụng quá thấp
+
