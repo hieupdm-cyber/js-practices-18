@@ -45,42 +45,55 @@ Trả lời: Hệ thống trả về thông báo tài khoản đang bị khóa v
 
 # 4. Flowchart
 
+
 flowchart TD
-    A([Start]) --> B{Có nợ xấu?}
-    B -->|Có| C[Trả về: Từ chối do nợ xấu]
-    B -->|Không| D{Credit Score <= 600?}
-    D -->|Có| E[Trả về: Điểm tín dụng thấp]
-    D -->|Không| F{Income < 10 triệu?}
-    F -->|Có| G[Trả về: Thu nhập không đủ]
-    F -->|Không| H{Age < 18?}
-    H -->|Có| I[Trả về: Chưa đủ tuổi]
-    H -->|Không| J{Tài khoản inactive?}
-    J -->|Có| K[Trả về: Tài khoản chưa kích hoạt]
-    J -->|Không| L[Trả về: Đủ điều kiện vay]
-    C --> M([End])
+    A(["START"]) --> B{"isActive !== true?"}
+
+    B -->|TRUE| C["RETURN: Tài khoản đang bị khóa"]
+    B -->|FALSE| D{"NOT (age >= 18)?"}
+
+    D -->|TRUE| E["RETURN: Khách hàng chưa đủ tuổi"]
+    D -->|FALSE| F{"NOT (income >= 10000000)?"}
+
+    F -->|TRUE| G["RETURN: Thu nhập không đủ điều kiện"]
+    F -->|FALSE| H{"NOT (creditScore > 600)?"}
+
+    H -->|TRUE| I["RETURN: Điểm tín dụng quá thấp"]
+    H -->|FALSE| J{"hasBadDebt !== false?"}
+
+    J -->|TRUE| K["RETURN: Khách hàng đang có nợ xấu"]
+    J -->|FALSE| L["RETURN: Thành công - Đủ điều kiện vay vốn"]
+
+    C --> M(["END"])
     E --> M
     G --> M
     I --> M
     K --> M
     L --> M
 
+
 # 5. Pseudo-code
 FUNCTION verifyLoanEligibility(user)
 
-    IF user has bad debt
-        RETURN "Từ chối: Có nợ xấu"
+    IF user.isActive is NOT true THEN
+        RETURN "Từ chối: Tài khoản đang bị khóa"
+    END IF
 
-    IF credit score <= 600
-        RETURN "Từ chối: Điểm tín dụng thấp"
+    IF NOT (user.age >= 18) THEN
+        RETURN "Từ chối: Khách hàng chưa đủ tuổi"
+    END IF
 
-    IF income < 10,000,000
-        RETURN "Từ chối: Thu nhập không đủ"
+    IF NOT (user.income >= 10000000) THEN
+        RETURN "Từ chối: Thu nhập không đủ điều kiện"
+    END IF
 
-    IF age < 18
-        RETURN "Từ chối: Chưa đủ tuổi"
+    IF NOT (user.creditScore > 600) THEN
+        RETURN "Từ chối: Điểm tín dụng quá thấp"
+    END IF
 
-    IF account is inactive
-        RETURN "Từ chối: Tài khoản chưa kích hoạt"
+    IF user.hasBadDebt is NOT false THEN
+        RETURN "Từ chối: Khách hàng đang có nợ xấu"
+    END IF
 
     RETURN "Thành công: Đủ điều kiện vay vốn"
 
